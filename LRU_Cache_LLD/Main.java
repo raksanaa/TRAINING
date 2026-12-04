@@ -1,7 +1,6 @@
 import java.util.HashMap;
 import java.util.Map;
 
-// Node of the doubly linked list
 class Node {
     int key;
     int value;
@@ -14,12 +13,11 @@ class Node {
     }
 }
 
-// LRU = Least Recently Used
 class LRUCache {
     private final int capacity;
     private final Map<Integer, Node> map;
 
-    // Dummy nodes make insertion and deletion easier
+  
     private final Node head;
     private final Node tail;
 
@@ -38,13 +36,13 @@ class LRUCache {
         tail.prev = head;
     }
 
-    // Remove a node from its current position
+
     private void removeNode(Node node) {
         node.prev.next = node.next;
         node.next.prev = node.prev;
     }
 
-    // Insert a node immediately after head (most recently used)
+  
     private void addToHead(Node node) {
         node.next = head.next;
         node.prev = head;
@@ -53,7 +51,7 @@ class LRUCache {
         head.next = node;
     }
 
-    // Return the value and mark the key as recently used
+   
     public int get(int key) {
         if (!map.containsKey(key)) {
             return -1;
@@ -66,7 +64,7 @@ class LRUCache {
         return node.value;
     }
 
-    // Add a new key-value pair or update an existing one
+
     public void put(int key, int value) {
         if (map.containsKey(key)) {
             Node node = map.get(key);
@@ -77,7 +75,7 @@ class LRUCache {
             return;
         }
 
-        // If full, remove the least recently used node (before tail)
+     
         if (map.size() == capacity) {
             Node lru = tail.prev;
             removeNode(lru);
@@ -89,7 +87,7 @@ class LRUCache {
         addToHead(newNode);
     }
 
-    // Display cache from most recently used to least recently used
+  
     public void displayCache() {
         Node current = head.next;
 
@@ -114,10 +112,10 @@ public class Main {
         System.out.println("get(1): " + cache.get(1));
         cache.displayCache();
 
-        cache.put(4, 40); // Key 2 is removed because it is least recently used
+        cache.put(4, 40); 
         cache.displayCache();
 
-        System.out.println("get(2): " + cache.get(2)); // Not found: -1
+        System.out.println("get(2): " + cache.get(2));
         System.out.println("get(4): " + cache.get(4));
         cache.displayCache();
     }
