@@ -3,7 +3,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-// A tenant is one company/customer using our SaaS application.
+
 class Tenant {
     private final int tenantId;
     private final String companyName;
@@ -22,7 +22,7 @@ class Tenant {
     }
 }
 
-// Each user belongs to exactly one tenant in this simple example.
+
 class AppUser {
     private final int userId;
     private final String name;
@@ -53,7 +53,6 @@ class AppUser {
     }
 }
 
-// A project is owned by a tenant. The tenantId is used for data isolation.
 class Project {
     private final int projectId;
     private final String projectName;
@@ -83,7 +82,7 @@ class Project {
     }
 }
 
-// Stores tenant, user and project data for this learning application.
+
 class SaaSRepository {
     private final Map<Integer, Tenant> tenants = new HashMap<>();
     private final Map<Integer, AppUser> users = new HashMap<>();
@@ -122,7 +121,7 @@ class SaaSRepository {
     }
 }
 
-// Handles business operations and ensures tenant data is isolated.
+
 class SaaSService {
     private final SaaSRepository repository;
 
@@ -188,7 +187,6 @@ class SaaSService {
             return;
         }
 
-        // Search only inside the current user's tenant.
         for (Project project :
                 repository.findProjectsByTenant(user.getTenantId())) {
 
@@ -199,7 +197,6 @@ class SaaSService {
             }
         }
 
-        // Do not reveal whether another tenant owns this project.
         System.out.println("Project not found in your organization.");
     }
 
@@ -220,7 +217,7 @@ public class Main {
         repository.addTenant(tenantA);
         repository.addTenant(tenantB);
 
-        // Add users under different tenants.
+     
         AppUser userA = new AppUser(101, "Arun", "ADMIN", 1);
         AppUser userB = new AppUser(102, "Priya", "USER", 1);
         AppUser userC = new AppUser(201, "Kavin", "ADMIN", 2);
@@ -231,23 +228,22 @@ public class Main {
 
         SaaSService service = new SaaSService(repository);
 
-        // Each admin creates projects for their own organization.
+      
         service.createProject(101, 1001, "Employee Management");
         service.createProject(201, 2001, "Inventory Management");
 
-        // A normal user cannot create a project.
+        
         System.out.println("\nTrying project creation with a normal user:");
         service.createProject(102, 1002, "Unauthorized Project");
 
-        // Each user sees only projects belonging to their tenant.
         service.viewProjects(101);
         service.viewProjects(201);
 
-        // Tenant A attempts to access Tenant B's project.
+       
         System.out.println("\nTrying to access another tenant's project:");
         service.viewProject(101, 2001);
 
-        // Tenant B accesses its own project.
+        
         System.out.println("\nAccessing own tenant's project:");
         service.viewProject(201, 2001);
     }
