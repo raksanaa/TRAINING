@@ -4,7 +4,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-// Represents a customer who wants to book movie tickets.
+
 class Customer {
     private final int customerId;
     private final String customerName;
@@ -19,7 +19,7 @@ class Customer {
     }
 }
 
-// Stores basic information about a movie.
+
 class Film {
     private final int filmId;
     private final String title;
@@ -36,7 +36,6 @@ class Film {
     }
 }
 
-// A seat belongs to a screen. Its booking status is maintained per show.
 class Seat {
     private final int seatId;
     private final String seatCode;
@@ -55,7 +54,7 @@ class Seat {
     }
 }
 
-// A cinema screen contains seats.
+
 class Screen {
     private final int screenId;
     private final String screenName;
@@ -79,7 +78,6 @@ class Screen {
     }
 }
 
-// Each show has its own seat availability.
 class MovieShow {
     private final int showId;
     private final Film film;
@@ -118,7 +116,6 @@ class MovieShow {
     }
 }
 
-// Handles payment. This is a simple simulation, not a real payment gateway.
 class PaymentService {
     boolean pay(double total) {
         System.out.println("Processing payment: Rs." + total);
@@ -127,7 +124,6 @@ class PaymentService {
     }
 }
 
-// Stores the final booking details.
 class TicketBooking {
     private final int bookingNumber;
     private final Customer customer;
@@ -160,8 +156,6 @@ class TicketBooking {
         System.out.println("==================================");
     }
 }
-
-// Main service that checks availability and coordinates booking + payment.
 class TicketBookingService {
     private static final double PRICE_PER_SEAT = 180.0;
     private int nextBookingNumber = 501;
@@ -172,8 +166,6 @@ class TicketBookingService {
             System.out.println("Please select at least one seat.");
             return null;
         }
-
-        // Prevent the same seat ID from being entered twice in one request.
         Set<Integer> uniqueIds = new HashSet<>(requestedSeatIds);
         if (uniqueIds.size() != requestedSeatIds.size()) {
             System.out.println("Duplicate seat selection is not allowed.");
@@ -198,7 +190,6 @@ class TicketBookingService {
 
         double amount = chosenSeats.size() * PRICE_PER_SEAT;
 
-        // Reserve seats only after successful payment.
         if (paymentService.pay(amount)) {
             show.reserveSeats(chosenSeats);
             TicketBooking booking = new TicketBooking(
@@ -235,7 +226,6 @@ public class Main {
             ticket.printTicket();
         }
 
-        // Try booking an already reserved seat to demonstrate validation.
         System.out.println("\nTrying to book B1 again:");
         bookingService.book(customer, eveningShow, Arrays.asList(1));
     }
